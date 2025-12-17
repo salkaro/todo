@@ -3,13 +3,13 @@ import { Todo } from '@/types/todo';
 const STORAGE_KEY = 'todos';
 
 /**
- * Load todos from sessionStorage
+ * Load todos from localStorage
  */
 export const loadTodos = (): Todo[] => {
   if (typeof window === 'undefined') return [];
 
   try {
-    const stored = sessionStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem(STORAGE_KEY);
     if (!stored) return [];
 
     const todos = JSON.parse(stored) as Todo[];
@@ -21,13 +21,13 @@ export const loadTodos = (): Todo[] => {
 };
 
 /**
- * Save todos to sessionStorage
+ * Save todos to localStorage
  */
 export const saveTodos = (todos: Todo[]): void => {
   if (typeof window === 'undefined') return;
 
   try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
   } catch (error) {
     console.error('Error saving todos:', error);
   }
